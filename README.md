@@ -59,10 +59,6 @@
 - Fine-grained permissions for enterprise wallets.
 - Examples: viewer-only access, signer roles, multi-approver setups.
 
-### 8. Zero-Knowledge Payment Proofs (Advanced)
-- Integrate zk-proof frameworks (e.g., Aztec, Noir) for private transfers.
-- Banks can verify payments happened without revealing amount or parties.
-
 ---
 
 ## 📦 Tech Stack
