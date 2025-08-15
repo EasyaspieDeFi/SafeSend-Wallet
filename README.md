@@ -25,4 +25,4 @@
 - Once received (and optionally acknowledged), the recipient is whitelisted.
 
 ### 🧠 Natural Language Interface
-- Users interact through simple commands:
+- Users interact through simple commands: "Send $500 to mike.boh.ETH"
