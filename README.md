@@ -1,76 +1,28 @@
-# SafeSend-Wallet
-A secure, human-friendly EVM wallet for banks and users that eliminates address errors using ENS, DNS, and natural language.
+# 🛡️ SafeSend Wallet
 
+**SafeSend** is a highly secure, ENS-based Ethereum wallet designed for banks, institutions, and safety-conscious users. It eliminates errors, phishing risks, and unauthorized transfers by enforcing a strict whitelist system, DNS verification, and a plain-English user interface.
 
-✅ Core Features
+---
 
-1. ENS-Only Sending
+## 💡 Core Features
 
-All transactions must be directed to a valid ENS name.
+### ✅ ENS-Only Sending
+- Transactions are only allowed to ENS names (e.g. `alice.eth`), never raw `0x` addresses.
+- ENS subdomain support (e.g. `user.bank.eth`) for enterprise-scale deployments.
 
-No raw 0x... addresses allowed.
+### 🔐 Whitelist Enforcement
+- Users must whitelist an ENS name before funds can be sent.
+- Prevents mistaken or malicious transfers.
 
-Subdomain support (e.g., alice.bank.eth).
+### 🌐 DNS + ENS Auto-Verification
+- Domains (like `example.com`) can link to ENS names using a DNS TXT record.
+- If both parties are verified SafeSend users, the transaction is auto-approved without manual verification.
+- Fast and trustless onboarding for businesses and public entities.
 
+### 🧪 Safety Token Verification
+- `Safety` is a custom ERC-20 token used to simulate and verify trust before real funds are sent.
+- Users send a `Safety` token to verify ownership of an ENS address.
+- Once received (and optionally acknowledged), the recipient is whitelisted.
 
-2. Whitelist System
-
-Wallets must whitelist recipient ENS addresses before funds can be sent.
-
-Reduces risk of misdirected transactions.
-
-
-3. Automatic Trust via DNS + ENS
-
-If a user links their DNS (e.g., example.com) to their ENS (alice.eth) using a DNS TXT record, they are considered verified.
-
-If both sender and recipient are verified SafeSend users → no handshake needed.
-
-If unverified → fallback to Safety mechanism.
-
-
-4. “Safety” Verification Token
-
-ERC-20 token called Safety (symbol: SAFETY)
-
-Sent to a new recipient to verify they control the linked ENS address.
-
-Once received (and optionally acknowledged), that recipient is whitelisted.
-
-Natural phrasing:
-
-“Send a Safety to alice.eth before sending funds.”
-
-
-5. Natural Language Interface
-
-Users interact via plain text:
-
-“Send $100 USDC to bob.eth for consulting”
-
-Wallet parses command, checks ENS, checks whitelist or performs Safety verification.
-
-
-6. Security & Compliance Controls
-
-Optional cooldown period after new whitelist entry.
-
-Role-based permissions (admin, signer, viewer).
-
-Recovery options (social recovery or institution-controlled keys).
-
-Audit logs and rate limits for institutional wallets.
-
-
-🛠 What’s Built (Conceptually)
-
-✅ Architecture for ENS-only + whitelist-based sending
-
-✅ Trust system using DNS TXT records + SafeSend registry
-
-✅ Use of Safety token for trust verification
-
-✅ UX model for AI-powered natural language wallet
-
-✅ Monetization ideas (SaaS, API, ENS subdomain provisioning)
-
+### 🧠 Natural Language Interface
+- Users interact through simple commands:
