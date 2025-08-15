@@ -51,3 +51,42 @@
 - Native support for scheduled transactions like payroll, vendor payments, etc.
 - Examples:
 
+### 4. On-Chain Invoicing + Payment Requests
+- Allow verified users or vendors to send payment requests.
+- Requests can be confirmed by a recipient before real funds move.
+
+### 5. Multi-Wallet Roles & Delegation
+- Fine-grained permissions for enterprise wallets.
+- Examples: viewer-only access, signer roles, multi-approver setups.
+
+### 8. Zero-Knowledge Payment Proofs (Advanced)
+- Integrate zk-proof frameworks (e.g., Aztec, Noir) for private transfers.
+- Banks can verify payments happened without revealing amount or parties.
+
+---
+
+## 📦 Tech Stack
+
+- **Smart Contracts:** Solidity (ENS, whitelist, Safety token)
+- **Frontend:** React + Tailwind + WalletConnect + GPT (NLP parsing)
+- **ENS & DNS:** ENS Registry + DNSSEC validation
+- **Verification Token:** Custom ERC-20: `Safety`
+
+---
+
+## 🧱 Architecture Overview
+
+```mermaid
+graph TD
+A[User Input (Natural Language)]
+B[NLP Parser]
+C[ENS Name + DNS Verified?]
+D[Is Whitelisted?]
+E[Send Funds]
+F[Send Safety Token]
+
+A --> B --> C --> D
+D -->|Yes| E
+D -->|No| F
+
+
