@@ -1,6 +1,7 @@
 # SafeSend-Wallet
 A secure, human-friendly EVM wallet for banks and users that eliminates address errors using ENS, DNS, and natural language.
 
+
 ✅ Core Features
 
 1. ENS-Only Sending
@@ -11,11 +12,13 @@ No raw 0x... addresses allowed.
 
 Subdomain support (e.g., alice.bank.eth).
 
+
 2. Whitelist System
 
 Wallets must whitelist recipient ENS addresses before funds can be sent.
 
 Reduces risk of misdirected transactions.
+
 
 3. Automatic Trust via DNS + ENS
 
@@ -24,6 +27,7 @@ If a user links their DNS (e.g., example.com) to their ENS (alice.eth) using a D
 If both sender and recipient are verified SafeSend users → no handshake needed.
 
 If unverified → fallback to Safety mechanism.
+
 
 4. “Safety” Verification Token
 
@@ -37,6 +41,7 @@ Natural phrasing:
 
 “Send a Safety to alice.eth before sending funds.”
 
+
 5. Natural Language Interface
 
 Users interact via plain text:
@@ -44,6 +49,7 @@ Users interact via plain text:
 “Send $100 USDC to bob.eth for consulting”
 
 Wallet parses command, checks ENS, checks whitelist or performs Safety verification.
+
 
 6. Security & Compliance Controls
 
