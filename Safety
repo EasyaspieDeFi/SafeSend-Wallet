@@ -1,0 +1,89 @@
+# 🔁 Gasless Safety Acknowledgment via Relayer
+
+This feature allows SafeSend wallet users to **acknowledge incoming Safety tokens without paying any gas**, using a **signature-based meta-transaction** system powered by an off-chain relayer.
+
+---
+
+## 🧠 Why It Matters
+
+- ✅ Smooth UX — recipient doesn’t need to hold ETH or pay gas
+- ✅ Secure — recipient must still cryptographically sign approval
+- ✅ Scalable — SafeSend can cover the cost or monetize the relayer service
+
+---
+
+## 🔐 How It Works
+
+1. **Sender** (Alice) sends 1 `Safety` token to a recipient (Bob)
+2. **Recipient** (Bob) logs into SafeSend
+3. Bob sees:
+   > “Alice.eth wants to whitelist you — acknowledge?”
+4. Bob signs a message like:
+   ```text
+   I, 0xRecipientAddress, acknowledge Safety token from 0xSenderAddress
+5. The relayer server verifies the signature and calls the on-chain contract:
+    acknowledgeSafety(sender, recipient, signature)
+
+---
+
+## 🛠 On-Chain Requirements
+    
+Function in WhitelistManager.sol
+function acknowledgeSafety(
+    address sender,
+    address recipient,
+    bytes calldata signature
+) external {
+    require(_verifySignature(sender, recipient, signature), "Invalid signature");
+
+    // Check if recipient holds Safety token from sender
+    require(safetyToken.balanceOf(recipient) >= 1, "No Safety token found");
+
+    // Burn the token on behalf of recipient
+    safetyToken.burnFrom(recipient, 1);
+
+    // Mark recipient as trusted
+    whitelist[sender][recipient] = true;
+
+    emit SafetyAcknowledged(sender, recipient);
+}
+
+Signature Verification Helper
+function _verifySignature(
+    address sender,
+    address recipient,
+    bytes memory signature
+) internal view returns (bool) {
+    bytes32 messageHash = keccak256(abi.encodePacked(sender, recipient));
+    address recovered = recoverSigner(messageHash, signature);
+    return recovered == recipient;
+}
+
+NOTE: For production use, upgrade to EIP-712 to avoid signature replay risks and make frontend signing smoother.
+
+---
+
+## 🖥️ Frontend Example (ethers.js)
+
+const message = ethers.utils.solidityKeccak256(
+  ['address', 'address'],
+  [senderAddress, recipientAddress]
+);
+
+const signature = await signer.signMessage(ethers.utils.arrayify(message));
+
+await fetch('/api/acknowledge-safety', {
+  method: 'POST',
+  body: JSON.stringify({ sender: senderAddress, recipient: recipientAddress, signature }),
+});
+
+---
+
+## 🤖 Relayer Backend
+
+const contract = new ethers.Contract(WHITELIST_ADDRESS, abi, relayerWallet);
+
+await contract.acknowledgeSafety(sender, recipient, signature);
+
+---
+
