@@ -25,4 +25,29 @@
 - Once received (and optionally acknowledged), the recipient is whitelisted.
 
 ### 🧠 Natural Language Interface
-- Users interact through simple commands: "Send $500 to mike.boh.eth"
+- Users interact through simple commands:
+- AI-powered logic parses, validates, and confirms before execution.
+- No blockchain knowledge required.
+
+### 🛡️ Security & Compliance
+- Optional cooldown timers after adding new whitelist entries.
+- Role-based access: Admin, Signer, Viewer.
+- Recovery options: Social recovery or institution-controlled keys.
+- Transaction logging and rate limits for audit compliance.
+
+---
+
+## 🏦 Institutional Banking Features
+
+### 1. Subdomain-Based User Management
+- Banks can issue verified ENS subdomains (e.g., `john.bankofhawaii.eth`)
+- Enables internal payment routing, employee verification, and branch-specific wallets.
+
+### 2. Bank-Led Recovery / Compliance System
+- Institutional recovery features tied to internal KYC/AML systems.
+- Admin key rotation, employee offboarding, and multi-factor authentication.
+
+### 3. Recurring & Scheduled Payments
+- Native support for scheduled transactions like payroll, vendor payments, etc.
+- Examples:
+
