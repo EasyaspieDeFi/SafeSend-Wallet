@@ -3,13 +3,22 @@
     "target": "ES2020",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "lib": ["ES2020", "DOM"],
     "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "strict": true,
-    "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "outDir": "dist"
+    "outDir": "dist",
+    "types": ["node", "hardhat"]
   },
-  "include": ["./scripts", "./test", "./typechain-types"],
-  "exclude": ["node_modules"]
+  "include": [
+    "next-env.d.ts",
+    "hardhat.config.ts",
+    "./scripts",
+    "./test",
+    "./typechain-types",
+    "./contracts"
+  ],
+  "exclude": ["node_modules", "dist", ".next"]
 }
