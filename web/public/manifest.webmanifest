@@ -1,0 +1,15 @@
+{
+  "name": "SafeSend Wallet",
+  "short_name": "SafeSend",
+  "description": "The beginner-friendly crypto wallet that sends money to people by name, not addresses.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A7F59",
+  "theme_color": "#0A7F59",
+  "categories": ["finance"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
